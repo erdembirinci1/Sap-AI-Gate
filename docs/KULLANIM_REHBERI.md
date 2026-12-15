@@ -32,12 +32,26 @@ okuyabilir, değiştirebilir ve test edebilirsiniz.
 - WebView2 Runtime (çoğu Windows sürümünde hazır gelir)
 - `axet-code` (veya `claude` / `codex`) çalıştırılabilir dosyası; PATH'te olmalı ya da Ayarlar'dan tam yolu verilmeli
 - SNC kullanılacaksa SAP Secure Login Client ve VPN/kurumsal ağ erişimi
+- Kaynak koddan çalıştırmak için: .NET 9 SDK ve Node.js
 
 ## 2. Kurulum ve çalıştırma
 
 **Hazır paket (önerilen):** GitHub **Releases** sayfasından `SapAIGate-x.y.z-win-x64.zip` dosyasını indirip yazma izniniz olan
 bir klasöre açın (örneğin `%LOCALAPPDATA%\Programs\SapAIGate`) ve `SapAIGate.exe` çalıştırın. Installer yoktur.
 Uygulama imzalı değilse Windows SmartScreen uyarısında *Yine de çalıştır* seçeneğini kullanın.
+
+**Kaynak koddan:**
+
+```bash
+dotnet restore
+dotnet build
+cd ui
+npm install
+npm run host:build   # .NET host'u derler
+npm start            # arayüzü derler ve masaüstü kabuğunu (WPF + WebView2) açar
+```
+
+Sürüm paketi üretmek için: `npm run dist` (çıktı `release-shell/` altındadır).
 
 ## 3. Arayüze genel bakış
 
@@ -133,7 +147,21 @@ Sistem seçili iken sistem çubuğundan:
 
 Bunun ardından uygulama:
 
-- `<kök>\<SID_CLIENT>` proje klasörünü oluşturur/günceller (`.axet-code\skills`, `axet-code.json`, `system-info.json`),
+- `<kök>\<SID_CLIENT>` proje klasörünü oluşturur/günceller (`system-info.json`, `AGENTS.md`, `CLAUDE.md`),
+- skill'leri **seçilen aracın kendi klasörüne** kopyalar; skill'ler de bu klasörde aranır:
+
+  | Araç | Skill klasörü |
+  |---|---|
+  | aXet.code | `.axet-code\skills` (+ `.axet-code\axet-code.json`) |
+  | Claude | `.claude\skills` |
+  | Codex | `.agents\skills` |
+  | Oh My Pi | `.omp\skills` |
+  | Manual (CMD) | skill klasörü oluşturulmaz |
+
+  Aynı sisteme başka bir araçla bağlanırsanız önceki aracın klasörü silinmez, yanına yenisi eklenir.
+- uygulamanın kendi skill'i **`sapgate-adt`**'yi bu klasöre kurar (her bağlanışta güncellenir). Kaynak
+  okuma/yazma, sözdizimi kontrolü, aktivasyon, where-used, SQL önizleme ve transport listesi için SNC, SSO ve
+  Basic girişlerinin üçüyle çalışır; aracınız SAP kullanıcı adı/parola istemez, oturum zaten açıktır,
 - oturum çerezini `AXET_SAP_COOKIE_FILE` ortam değişkeniyle aracın erişimine açar,
 - o klasörde seçilen aracı başlatıp terminalde gösterir.
 

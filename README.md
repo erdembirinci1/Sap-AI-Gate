@@ -50,8 +50,16 @@ No .NET installation is needed; the host is bundled (self-contained). There is n
    - **SNC / Basic**: no extra step (Basic needs username and password).
 4. Select the tool (**aXet.code**, **aXet.code yolo**, **Claude**, **Codex**) and click **+Gate**.
    The terminal opens in the system's project folder with the SAP session available to the tool.
+   Skills are installed in the selected tool's own directory: `.axet-code/skills` (aXet.code), `.claude/skills` (Claude),
+   `.agents/skills` (Codex) or `.omp/skills` (Oh My Pi).
 
 Shortcuts: `Ctrl+K` command palette, double-click a tab to rename it, middle-click to close it.
+
+### Troubleshooting
+
+Connection problems are logged to **`connection.log`**, next to `SapAIGate.exe`: environment, network adapters / VPN,
+proxy, SSO cookies (names and expiry only, never values), SNC bridge output and DNS / TCP / TLS probes of the SAP
+system. Attach this file when you report a problem. Secrets (cookie values, tokens, passwords) are never written to it.
 
 ### Updating
 
@@ -104,8 +112,16 @@ yapay zekâ aracına otomatik aktarılır; ABAP nesnelerini okuyabilir, değişt
    - **SNC / Basic**: ek adım yok (Basic için kullanıcı adı ve parola gerekir).
 4. Aracı seçin (**aXet.code**, **aXet.code yolo**, **Claude**, **Codex**) ve **+Gate**'e tıklayın.
    Terminal, sistemin proje klasöründe SAP oturumu araca açık olarak başlar.
+   Skill'ler seçilen aracın kendi klasörüne kurulur: `.axet-code/skills` (aXet.code), `.claude/skills` (Claude),
+   `.agents/skills` (Codex) veya `.omp/skills` (Oh My Pi).
 
 Kısayollar: `Ctrl+K` komut paleti, sekmeye çift tık = yeniden adlandır, orta tuş = kapat.
+
+### Sorun giderme
+
+Bağlantı sorunları `SapAIGate.exe` ile aynı klasördeki **`connection.log`** dosyasına yazılır: ortam bilgileri, ağ
+adaptörleri / VPN, proxy, SSO çerezleri (yalnızca ad ve süre, değer asla), SNC köprü çıktısı ve SAP sistemine DNS / TCP /
+TLS testleri. Sorun bildirirken bu dosyayı ekleyin. Çerez değeri, token ve parola dosyaya yazılmaz.
 
 ### Güncelleme
 
